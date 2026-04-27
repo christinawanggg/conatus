@@ -30,7 +30,11 @@ yarn-error.*
 .DS_Store
 *.pem
 
+# spike test audio
+spike/audio/
+
 # local env files
+.env
 .env*.local
 
 # typescript
