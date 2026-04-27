@@ -1,10 +1,12 @@
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import { View, StyleSheet, TouchableOpacity } from "react-native";
+import { Text } from "../components/Text";
 import { router } from "expo-router";
+import { colors } from "../theme";
 
 export default function Feed() {
   return (
     <View style={styles.container}>
-      <Text style={styles.empty}>Tap + to record your first memory.</Text>
+      <Text style={styles.empty}>tap + to record your first memory.</Text>
       <TouchableOpacity style={styles.fab} onPress={() => router.push("/record")}>
         <Text style={styles.fabIcon}>+</Text>
       </TouchableOpacity>
@@ -13,8 +15,8 @@ export default function Feed() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#fff" },
-  empty: { fontSize: 16, color: "#888", textAlign: "center", marginTop: "50%" },
+  container: { flex: 1, backgroundColor: colors.background },
+  empty: { fontSize: 16, color: colors.textMuted, textAlign: "center", marginTop: "50%" },
   fab: {
     position: "absolute",
     bottom: 40,
@@ -22,9 +24,9 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: "#000",
+    backgroundColor: colors.black,
     alignItems: "center",
     justifyContent: "center",
   },
-  fabIcon: { color: "#fff", fontSize: 32, lineHeight: 36 },
+  fabIcon: { color: colors.background, fontSize: 32, lineHeight: 36 },
 });

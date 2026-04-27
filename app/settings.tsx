@@ -1,17 +1,25 @@
-import { View, Text, StyleSheet } from "react-native";
+import { View, StyleSheet } from "react-native";
+import { Text } from "../components/Text";
+import { colors, spacing } from "../theme";
+import { getOpenAIKey, getAnthropicKey } from "../services/apiKeys";
 
 export default function Settings() {
+  const openAIKey = getOpenAIKey();
+  const anthropicKey = getAnthropicKey();
+
   return (
     <View style={styles.container}>
-      <Text style={styles.heading}>Settings</Text>
-      <Text style={styles.item}>Whisper API key</Text>
-      <Text style={styles.item}>Claude API key</Text>
+      <Text style={styles.label}>openai api key</Text>
+      <Text style={styles.status}>{openAIKey ? "✓ configured" : "not set"}</Text>
+
+      <Text style={styles.label}>anthropic api key</Text>
+      <Text style={styles.status}>{anthropicKey ? "✓ configured" : "not set"}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#fff", padding: 16 },
-  heading: { fontSize: 18, fontWeight: "600", marginBottom: 16 },
-  item: { color: "#888", marginBottom: 8 },
+  container: { flex: 1, backgroundColor: colors.background, padding: spacing.screen },
+  label: { fontSize: 13, color: colors.textMuted, marginTop: 20, marginBottom: 4 },
+  status: { fontSize: 15, color: colors.text },
 });

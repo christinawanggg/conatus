@@ -1,12 +1,18 @@
+import { useEffect } from "react";
 import { Stack } from "expo-router";
+import { initDB } from "../db";
 
 export default function RootLayout() {
+  useEffect(() => {
+    initDB();
+  }, []);
+
   return (
     <Stack>
-      <Stack.Screen name="index" options={{ title: "Memoir" }} />
-      <Stack.Screen name="record" options={{ title: "Record", presentation: "modal" }} />
-      <Stack.Screen name="entry/[id]" options={{ title: "Entry" }} />
-      <Stack.Screen name="settings" options={{ title: "Settings" }} />
+      <Stack.Screen name="index" options={{ title: "conatus" }} />
+      <Stack.Screen name="record" options={{ title: "record", presentation: "modal" }} />
+      <Stack.Screen name="entry/[id]" options={{ title: "entry" }} />
+      <Stack.Screen name="settings" options={{ title: "settings" }} />
     </Stack>
   );
 }
