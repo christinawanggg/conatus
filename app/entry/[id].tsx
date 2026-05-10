@@ -148,6 +148,7 @@ const styles = StyleSheet.create({
     color: colors.text,
     marginBottom: 16,
     padding: 0,
+    textTransform: "lowercase",
   },
   bodyInput: {
     fontSize: fontSize.md,
@@ -155,5 +156,6 @@ const styles = StyleSheet.create({
     lineHeight: 26,
     padding: 0,
     minHeight: 200,
+    textTransform: "lowercase",
   },
 });
