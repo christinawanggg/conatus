@@ -29,8 +29,8 @@ export function insertEntry(entry: Pick<Entry, "id" | "created_at" | "updated_at
 }
 
 export function updateEntry(id: string, fields: Partial<Omit<Entry, "id">>) {
-  const entries = Object.entries(fields);
-  if (entries.length === 0) return;
+  const merged = { updated_at: new Date().toISOString(), ...fields };
+  const entries = Object.entries(merged);
   const setClauses = entries.map(([key]) => `${key} = ?`).join(", ");
   const values = entries.map(([, val]) => val);
   db.runSync(`UPDATE entries SET ${setClauses} WHERE id = ?`, [...values, id]);

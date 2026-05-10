@@ -5,5 +5,6 @@ export function Text({ style, ...props }: TextProps) {
 }
 
 const styles = StyleSheet.create({
+  // intentional: all visible text is lowercased per design
   base: { textTransform: "lowercase" },
 });

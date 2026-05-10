@@ -4,25 +4,24 @@ import { Text } from "../components/Text";
 import { router } from "expo-router";
 import { useAudioRecorder, RecordingPresets, AudioModule, setAudioModeAsync } from "expo-audio";
 import { File } from "expo-file-system";
-import { colors } from "../theme";
+import { colors, fontSize } from "../theme";
 import { insertEntry, updateEntry, deleteEntry } from "../db";
 import { transcribe } from "../services/whisper";
 import { rewriteEntry } from "../services/claude";
 import { getLocation } from "../services/location";
 
 const MAX_SECONDS = 10 * 60;
+const BUTTON_SIZE = 120;
+const BUTTON_INNER_SIZE = 56;
+const TIMER_FONT_SIZE = 48;
+const TIMER_MARGIN_BOTTOM = 48;
+const LABEL_MARGIN_TOP = 24;
+const DENIED_PADDING_H = 32;
 
 function formatTime(seconds: number): string {
   const m = Math.floor(seconds / 60).toString().padStart(2, "0");
   const s = (seconds % 60).toString().padStart(2, "0");
   return `${m}:${s}`;
-}
-
-function uuid(): string {
-  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
-    const r = (Math.random() * 16) | 0;
-    return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
-  });
 }
 
 export default function Record() {
@@ -107,7 +106,7 @@ export default function Record() {
     setIsProcessing(true);
     setProcessingLabel("transcribing...");
 
-    const entryId = uuid();
+    const entryId = crypto.randomUUID();
     const now = new Date().toISOString();
     const audioDurationMs = elapsedRef.current * 1000;
 
@@ -137,7 +136,11 @@ export default function Record() {
     } catch (e: any) {
       console.error("[record] pipeline failed:", e?.message, e);
       deleteEntry(entryId);
-      try { new File(audioUri).delete(); } catch {};
+      try {
+        new File(audioUri).delete();
+      } catch (deleteErr) {
+        console.warn("[record] failed to delete audio file:", deleteErr);
+      }
       Alert.alert("transcription failed", e?.message ?? "try again.");
       setIsProcessing(false);
       setProcessingLabel("");
@@ -154,7 +157,7 @@ export default function Record() {
     );
   }
 
-  const label = isProcessing ? (processingLabel || "transcribing...") : isRecording ? "recording..." : "tap to record";
+  const label = isProcessing ? processingLabel : isRecording ? "recording..." : "tap to record";
 
   return (
     <View style={styles.container}>
@@ -174,19 +177,19 @@ export default function Record() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.background },
-  timer: { fontSize: 48, fontWeight: "200", letterSpacing: 2, marginBottom: 48, color: colors.text },
+  timer: { fontSize: TIMER_FONT_SIZE, fontWeight: "200", letterSpacing: 2, marginBottom: TIMER_MARGIN_BOTTOM, color: colors.text },
   button: {
-    width: 120,
-    height: 120,
-    borderRadius: 60,
+    width: BUTTON_SIZE,
+    height: BUTTON_SIZE,
+    borderRadius: BUTTON_SIZE / 2,
     backgroundColor: colors.border,
     alignItems: "center",
     justifyContent: "center",
   },
   buttonRecording: { backgroundColor: colors.recordBg },
-  buttonInner: { width: 56, height: 56, borderRadius: 28, backgroundColor: colors.buttonIdle },
+  buttonInner: { width: BUTTON_INNER_SIZE, height: BUTTON_INNER_SIZE, borderRadius: BUTTON_INNER_SIZE / 2, backgroundColor: colors.buttonIdle },
   buttonInnerRecording: { backgroundColor: colors.recordButton },
   buttonInnerProcessing: { backgroundColor: colors.border },
-  label: { marginTop: 24, fontSize: 16, color: colors.textMuted },
-  deniedText: { fontSize: 16, color: colors.textMuted, textAlign: "center", paddingHorizontal: 32 },
+  label: { marginTop: LABEL_MARGIN_TOP, fontSize: fontSize.md, color: colors.textMuted },
+  deniedText: { fontSize: fontSize.md, color: colors.textMuted, textAlign: "center", paddingHorizontal: DENIED_PADDING_H },
 });

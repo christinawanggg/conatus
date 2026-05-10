@@ -19,7 +19,7 @@ export async function getLocation(): Promise<LocationResult | null> {
     const region = isUSA ? (place.region ?? "") : (place.country ?? "");
     const display = [city, region].filter(Boolean).join(", ");
 
-    return { display, lat: coords.latitude, lng: coords.longitude };
+    return display ? { display, lat: coords.latitude, lng: coords.longitude } : null;
   } catch {
     return null;
   }

@@ -1,12 +1,10 @@
-import { useEffect } from "react";
 import { Stack } from "expo-router";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { initDB } from "../db";
 
+initDB();
+
 export default function RootLayout() {
-  useEffect(() => {
-    initDB();
-  }, []);
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
