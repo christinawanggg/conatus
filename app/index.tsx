@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
     width: FAB_SIZE,
     height: FAB_SIZE,
     borderRadius: FAB_SIZE / 2,
-    backgroundColor: colors.black,
+    backgroundColor: colors.accent,
     alignItems: "center",
     justifyContent: "center",
   },

@@ -82,7 +82,8 @@ export default function EntryDetail() {
     <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
       <Stack.Screen
         options={{
-          title: entry.title ?? "entry",
+          title: "",
+          headerBackTitleVisible: false,
           headerRight: () => (
             <TouchableOpacity onPress={isEditing ? handleDone : handleEdit} style={styles.headerBtn}>
               <Text style={styles.headerBtnText}>{isEditing ? "done" : "edit"}</Text>
@@ -133,10 +134,10 @@ const styles = StyleSheet.create({
   location: { fontSize: fontSize.sm, color: colors.textMuted, marginBottom: 12 },
   tagRow: { flexDirection: "row", gap: 8, marginBottom: 16 },
   pill: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12, borderWidth: 1, borderColor: colors.border },
-  pillActive: { backgroundColor: colors.black, borderColor: colors.black },
+  pillActive: { backgroundColor: colors.accent, borderColor: colors.accent },
   pillText: { fontSize: fontSize.xs, color: colors.textMuted },
   pillTextActive: { color: colors.background },
-  title: { fontSize: fontSize.xl, fontWeight: "600", color: colors.text, marginBottom: 16 },
+  title: { fontSize: fontSize.xl, fontWeight: "600", color: colors.textMuted, marginBottom: 16 },
   body: { fontSize: fontSize.md, color: colors.text, lineHeight: 26 },
   muted: { color: colors.textMuted },
   headerBtn: { paddingHorizontal: 4 },

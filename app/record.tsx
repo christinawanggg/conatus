@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
   },
   buttonRecording: { backgroundColor: colors.recordBg },
   buttonInner: { width: BUTTON_INNER_SIZE, height: BUTTON_INNER_SIZE, borderRadius: BUTTON_INNER_SIZE / 2, backgroundColor: colors.buttonIdle },
-  buttonInnerRecording: { backgroundColor: colors.recordButton },
+  buttonInnerRecording: { backgroundColor: colors.accent },
   buttonInnerProcessing: { backgroundColor: colors.border },
   label: { marginTop: LABEL_MARGIN_TOP, fontSize: fontSize.md, color: colors.textMuted },
   deniedText: { fontSize: fontSize.md, color: colors.textMuted, textAlign: "center", paddingHorizontal: DENIED_PADDING_H },

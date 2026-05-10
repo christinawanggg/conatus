@@ -41,6 +41,6 @@ const styles = StyleSheet.create({
   title: { fontSize: fontSize.lg, color: colors.text, marginBottom: 2 },
   meta: { fontSize: fontSize.xs, color: colors.textMuted, marginBottom: 4 },
   snippet: { fontSize: fontSize.sm, color: colors.textMuted },
-  deleteAction: { backgroundColor: colors.recordButton, justifyContent: "center", alignItems: "center", width: 80 },
-  deleteText: { color: "#fff", fontSize: fontSize.sm },
+  deleteAction: { backgroundColor: colors.danger, justifyContent: "center", alignItems: "center", width: 80 },
+  deleteText: { color: colors.background, fontSize: fontSize.sm },
 });

@@ -10,10 +10,10 @@ export default function Settings() {
   return (
     <View style={styles.container}>
       <Text style={styles.label}>openai api key</Text>
-      <Text style={styles.status}>{openAIKey ? "✓ configured" : "not set"}</Text>
+      <Text style={[styles.status, openAIKey && styles.statusConfigured]}>{openAIKey ? "✓ configured" : "not set"}</Text>
 
       <Text style={styles.label}>anthropic api key</Text>
-      <Text style={styles.status}>{anthropicKey ? "✓ configured" : "not set"}</Text>
+      <Text style={[styles.status, anthropicKey && styles.statusConfigured]}>{anthropicKey ? "✓ configured" : "not set"}</Text>
     </View>
   );
 }
@@ -21,5 +21,6 @@ export default function Settings() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background, padding: spacing.screen },
   label: { fontSize: fontSize.sm, color: colors.textMuted, marginTop: 20, marginBottom: 4 },
-  status: { fontSize: fontSize.sm, color: colors.text },
+  status: { fontSize: fontSize.sm, color: colors.textDim },
+  statusConfigured: { color: colors.accent },
 });

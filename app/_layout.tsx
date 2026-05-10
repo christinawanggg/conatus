@@ -1,6 +1,7 @@
 import { Stack } from "expo-router";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { initDB } from "../db";
+import { colors } from "../theme";
 
 initDB();
 
@@ -8,7 +9,11 @@ export default function RootLayout() {
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <Stack>
+      <Stack screenOptions={{
+        headerStyle: { backgroundColor: colors.background },
+        headerTintColor: colors.text,
+        headerShadowVisible: false,
+      }}>
         <Stack.Screen name="index" options={{ title: "conatus" }} />
         <Stack.Screen name="record" options={{ title: "record", presentation: "modal" }} />
         <Stack.Screen name="entry/[id]" options={{ title: "entry" }} />
