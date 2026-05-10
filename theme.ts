@@ -12,3 +12,12 @@ export const colors = {
 export const spacing = {
   screen: 16,
 };
+
+export const fontSize = {
+  xs: 12,
+  sm: 14,
+  md: 16,
+  lg: 18,
+  xl: 24,
+  xxl: 30,
+};

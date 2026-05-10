@@ -23,7 +23,7 @@ export function initDB() {
 
 export function insertEntry(entry: Pick<Entry, "id" | "created_at" | "updated_at" | "audio_duration_ms">) {
   db.runSync(
-    `INSERT INTO entries (id, created_at, updated_at, audio_duration_ms) VALUES (?, ?, ?, ?)`,
+    `INSERT INTO entries (id, created_at, updated_at, audio_duration_ms, tag) VALUES (?, ?, ?, ?, 'life')`,
     [entry.id, entry.created_at, entry.updated_at, entry.audio_duration_ms]
   );
 }

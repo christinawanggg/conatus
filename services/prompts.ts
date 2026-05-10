@@ -10,6 +10,7 @@ Voice and style rules:
 - Preserve all specifics: names, places, sequence of events, exact things said
 - Never invent anything not in the transcript
 - No tidy moral or lesson at the end unless the person said one
+- Vocabulary: "padel" is a racket sport (not "paddle") — preserve this spelling exactly
 ${additionalInstructions ? `\nAdditional instructions: ${additionalInstructions}` : ""}
 
 Respond ONLY with valid JSON, no markdown:

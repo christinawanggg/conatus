@@ -1,6 +1,6 @@
 import { View, StyleSheet } from "react-native";
 import { Text } from "../components/Text";
-import { colors, spacing } from "../theme";
+import { colors, fontSize, spacing } from "../theme";
 import { getOpenAIKey, getAnthropicKey } from "../services/apiKeys";
 
 export default function Settings() {
@@ -21,5 +21,5 @@ export default function Settings() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background, padding: spacing.screen },
   label: { fontSize: 13, color: colors.textMuted, marginTop: 20, marginBottom: 4 },
-  status: { fontSize: 15, color: colors.text },
+  status: { fontSize: fontSize.sm, color: colors.text },
 });
