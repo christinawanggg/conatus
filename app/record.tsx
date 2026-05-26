@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { View, StyleSheet, TouchableOpacity, Alert } from "react-native";
+import * as Crypto from "expo-crypto";
 import { Text } from "../components/Text";
 import { router } from "expo-router";
 import { useAudioRecorder, RecordingPresets, AudioModule, setAudioModeAsync } from "expo-audio";
@@ -106,7 +107,7 @@ export default function Record() {
     setIsProcessing(true);
     setProcessingLabel("transcribing...");
 
-    const entryId = crypto.randomUUID();
+    const entryId = Crypto.randomUUID();
     const now = new Date().toISOString();
     const audioDurationMs = elapsedRef.current * 1000;
 
