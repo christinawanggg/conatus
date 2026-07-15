@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { View, ScrollView, StyleSheet, TouchableOpacity, TextInput } from "react-native";
+import { View, ScrollView, StyleSheet, TouchableOpacity, TextInput, KeyboardAvoidingView, Platform } from "react-native";
+import { useHeaderHeight } from "@react-navigation/elements";
 import { Text } from "../../components/Text";
 import { useLocalSearchParams, Stack } from "expo-router";
 import { getEntry, updateEntry } from "../../db";
@@ -26,6 +27,7 @@ function TagPills({ tag, onSelect }: { tag: string | null; onSelect: (t: "life" 
 
 export default function EntryDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const headerHeight = useHeaderHeight();
   const [entry, setEntry] = useState<Entry | null>(null);
   const [isEditing, setIsEditing] = useState(false);
   const [editTitle, setEditTitle] = useState("");
@@ -79,7 +81,17 @@ export default function EntryDetail() {
   }
 
   return (
-    <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
+    <KeyboardAvoidingView
+      style={styles.scroll}
+      behavior={Platform.OS === "ios" ? "padding" : undefined}
+      keyboardVerticalOffset={headerHeight}
+    >
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="interactive"
+      >
       <Stack.Screen
         options={{
           title: "",
@@ -122,13 +134,14 @@ export default function EntryDetail() {
           <Text style={styles.body}>{entry.polished_entry ?? entry.raw_transcript ?? "no entry yet."}</Text>
         </>
       )}
-    </ScrollView>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
   scroll: { flex: 1, backgroundColor: colors.background },
-  content: { padding: spacing.screen },
+  content: { padding: spacing.screen, paddingBottom: spacing.screen + 120 },
   container: { flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.background },
   date: { fontSize: fontSize.sm, color: colors.textMuted, marginBottom: 4 },
   location: { fontSize: fontSize.sm, color: colors.textMuted, marginBottom: 12 },

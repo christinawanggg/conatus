@@ -7,7 +7,7 @@ import { useAudioRecorder, RecordingPresets, AudioModule, setAudioModeAsync } fr
 import { File } from "expo-file-system";
 import { colors, fontSize } from "../theme";
 import { insertEntry, updateEntry, deleteEntry } from "../db";
-import { transcribe } from "../services/whisper";
+import { transcribe } from "../services/elevenlabs";
 import { rewriteEntry } from "../services/claude";
 import { getLocation } from "../services/location";
 
