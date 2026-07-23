@@ -7,7 +7,7 @@ A voice-first journaling app for iOS. Tap to record, and Conatus transcribes you
 ## How it works
 
 1. **Record** — tap the button and speak for up to 10 minutes
-2. **Transcribe** — audio is sent to OpenAI Whisper
+2. **Transcribe** — audio is sent to ElevenLabs Scribe
 3. **Polish** — the transcript is rewritten by Claude into a clean journal entry with a title
 4. **Save** — entry (with optional location) is stored locally in SQLite
 
@@ -16,7 +16,7 @@ A voice-first journaling app for iOS. Tap to record, and Conatus transcribes you
 - **Expo** (SDK 54) + **Expo Router**
 - **expo-audio** for recording
 - **expo-sqlite** for local storage
-- **OpenAI Whisper** for transcription
+- **ElevenLabs Scribe** for transcription
 - **Anthropic Claude** (`claude-sonnet-4-6`) for entry rewriting
 - **EAS Build** for distribution
 
