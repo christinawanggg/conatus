@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { View, ScrollView, StyleSheet, TouchableOpacity, TextInput, KeyboardAvoidingView, Platform } from "react-native";
-import { useHeaderHeight } from "@react-navigation/elements";
+import { useHeaderHeight } from "expo-router/react-navigation";
 import { Text } from "../../components/Text";
 import { useLocalSearchParams, Stack } from "expo-router";
 import { getEntry, updateEntry } from "../../db";
 import { Entry } from "../../db/types";
 import { colors, fontSize, spacing } from "../../theme";
 
-const TAGS: Array<"life" | "trip"> = ["life", "trip"];
+const TAGS: ("life" | "trip")[] =["life", "trip"];
 
 function TagPills({ tag, onSelect }: { tag: string | null; onSelect: (t: "life" | "trip") => void }) {
   return (
@@ -49,6 +49,8 @@ export default function EntryDetail() {
   }, []);
 
   useEffect(() => {
+    // Synchronous SQLite read on id change; intentional, keeps pre-upgrade behavior.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (id) setEntry(getEntry(id));
   }, [id]);
 
@@ -95,7 +97,7 @@ export default function EntryDetail() {
       <Stack.Screen
         options={{
           title: "",
-          headerBackTitleVisible: false,
+          headerBackButtonDisplayMode: "minimal",
           headerRight: () => (
             <TouchableOpacity onPress={isEditing ? handleDone : handleEdit} style={styles.headerBtn}>
               <Text style={styles.headerBtnText}>{isEditing ? "done" : "edit"}</Text>
