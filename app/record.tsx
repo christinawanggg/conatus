@@ -4,12 +4,10 @@ import * as Crypto from "expo-crypto";
 import { Text } from "../components/Text";
 import { router } from "expo-router";
 import { useAudioRecorder, RecordingPresets, AudioModule, setAudioModeAsync } from "expo-audio";
-import { File } from "expo-file-system";
 import { colors, fontSize } from "../theme";
-import { insertEntry, updateEntry, deleteEntry } from "../db";
-import { transcribe } from "../services/elevenlabs";
-import { rewriteEntry } from "../services/claude";
+import { insertEntry, updateEntry, getEntry } from "../db";
 import { getLocation } from "../services/location";
+import { onEntriesChanged, processEntry, saveRecording } from "../services/pipeline";
 
 const MAX_SECONDS = 10 * 60;
 const BUTTON_SIZE = 120;
@@ -111,40 +109,39 @@ export default function Record() {
     const now = new Date().toISOString();
     const audioDurationMs = elapsedRef.current * 1000;
 
-    insertEntry({ id: entryId, created_at: now, updated_at: now, audio_duration_ms: audioDurationMs });
-
+    // Save the recording and the entry first, so nothing is lost if a request
+    // fails or the app is closed mid-way. The pipeline finishes it later.
+    let audioPath: string;
     try {
-      const [transcript, location] = await Promise.all([
-        transcribe(audioUri),
-        getLocation(),
-      ]);
+      audioPath = saveRecording(audioUri, entryId);
+    } catch (e) {
+      console.warn("[record] couldn't move recording, using temp file:", e);
+      audioPath = audioUri;
+    }
+    insertEntry({ id: entryId, created_at: now, updated_at: now, audio_duration_ms: audioDurationMs, audio_path: audioPath });
 
-      setProcessingLabel("writing...");
-      const { entry: polished_entry, title } = await rewriteEntry(transcript);
+    getLocation().then((location) => {
+      if (location) updateEntry(entryId, { location: location.display, lat: location.lat, lng: location.lng });
+    });
 
-      updateEntry(entryId, {
-        raw_transcript: transcript,
-        polished_entry,
-        title,
-        updated_at: new Date().toISOString(),
-        location: location?.display ?? null,
-        lat: location?.lat ?? null,
-        lng: location?.lng ?? null,
-      });
-
-      new File(audioUri).delete();
+    const unsubscribe = onEntriesChanged(() => {
+      if (getEntry(entryId)?.raw_transcript) setProcessingLabel("writing...");
+    });
+    try {
+      await processEntry(entryId);
       router.replace(`/entry/${entryId}`);
     } catch (e: any) {
       console.error("[record] pipeline failed:", e?.message, e);
-      deleteEntry(entryId);
-      try {
-        new File(audioUri).delete();
-      } catch (deleteErr) {
-        console.warn("[record] failed to delete audio file:", deleteErr);
-      }
-      Alert.alert("transcription failed", e?.message ?? "try again.");
-      setIsProcessing(false);
-      setProcessingLabel("");
+      const failed = getEntry(entryId)?.status === "failed";
+      Alert.alert(
+        failed ? "couldn't process this entry" : "saved for later",
+        failed
+          ? e?.message ?? "something went wrong."
+          : "your recording is saved. it'll finish automatically next time you open the app.",
+      );
+      router.back();
+    } finally {
+      unsubscribe();
     }
   }
 

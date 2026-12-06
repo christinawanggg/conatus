@@ -1,16 +1,28 @@
+import { fetch } from "expo/fetch";
 import { getAnthropicKey } from "./apiKeys";
 import { buildSystemPrompt } from "./prompts";
-import { retry } from "./retry";
+import { HttpError, PermanentError, retry } from "./retry";
 
+// Kept on Sonnet 4.6 on purpose: Sonnet 5 / 5.5 were tested against it
+// (notes/model-refresh-2026-12.md) and write noticeably more literal entries.
 const MODEL = "claude-sonnet-4-6";
-const MAX_TOKENS = 1024;
+const MAX_TOKENS = 4096;
 const API_VERSION = "2023-06-01";
+const TIMEOUT_MS = 60_000;
+
+// Structured outputs guarantee parseable JSON, even for long entries.
+const ENTRY_SCHEMA = {
+  type: "object",
+  properties: { entry: { type: "string" }, title: { type: "string" } },
+  required: ["entry", "title"],
+  additionalProperties: false,
+};
 
 export async function rewriteEntry(transcript: string): Promise<{ entry: string; title: string }> {
   const apiKey = getAnthropicKey();
-  if (!apiKey) throw new Error("Anthropic API key not set.");
+  if (!apiKey) throw new PermanentError("Anthropic API key not set.");
 
-  return retry(async () => {
+  return retry(async (signal) => {
     const res = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: {
@@ -23,17 +35,15 @@ export async function rewriteEntry(transcript: string): Promise<{ entry: string;
         max_tokens: MAX_TOKENS,
         system: buildSystemPrompt(),
         messages: [{ role: "user", content: transcript }],
+        output_config: { format: { type: "json_schema", schema: ENTRY_SCHEMA } },
       }),
+      signal,
     });
 
-    if (!res.ok) throw new Error(`Claude error: ${res.status} ${await res.text()}`);
-    const json = await res.json() as { content: { type: string; text: string }[] };
-    const raw = json.content.find((b) => b.type === "text")?.text ?? "";
-    const text = raw.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "").trim();
-    try {
-      return JSON.parse(text) as { entry: string; title: string };
-    } catch {
-      throw new Error(`Claude returned invalid JSON: ${text.slice(0, 200)}`);
-    }
-  });
+    if (!res.ok) throw new HttpError("Claude", res.status, await res.text());
+    const json = (await res.json()) as { stop_reason: string; content: { type: string; text?: string }[] };
+    if (json.stop_reason === "refusal") throw new HttpError("Claude", 400, "request was declined");
+    const text = json.content.find((b) => b.type === "text")?.text ?? "";
+    return JSON.parse(text) as { entry: string; title: string };
+  }, { timeoutMs: TIMEOUT_MS });
 }
