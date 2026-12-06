@@ -6,6 +6,7 @@ import { getAllEntries } from "../db";
 import { Entry } from "../db/types";
 import { colors, fontSize, spacing } from "../theme";
 import { EntryRow } from "../components/EntryRow";
+import { onEntriesChanged } from "../services/pipeline";
 
 const FAB_SIZE = 60;
 const FAB_BOTTOM = 40;
@@ -16,6 +17,8 @@ export default function Feed() {
 
   useFocusEffect(useCallback(() => {
     setEntries(getAllEntries());
+    // Refresh while entries finish processing in the background.
+    return onEntriesChanged(() => setEntries(getAllEntries()));
   }, []));
 
   const handleDelete = useCallback(() => setEntries(getAllEntries()), []);

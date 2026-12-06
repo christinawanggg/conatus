@@ -26,7 +26,9 @@ export function EntryRow({ entry, onDelete }: { entry: Entry; onDelete: () => vo
   return (
     <Swipeable renderRightActions={renderRightActions}>
       <TouchableOpacity style={styles.row} onPress={() => router.push(`/entry/${entry.id}`)} activeOpacity={0.7}>
-        <Text style={styles.title}>{entry.title ?? "untitled"}</Text>
+        <Text style={styles.title}>
+          {entry.title ?? (entry.status === "processing" ? "processing..." : entry.status === "failed" ? "couldn't process" : "untitled")}
+        </Text>
         <Text style={styles.meta}>
           {date}{entry.location ? ` · ${entry.location}` : ""}{entry.tag ? ` · ${entry.tag}` : ""}
         </Text>

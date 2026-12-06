@@ -1,11 +1,14 @@
+import { useEffect } from "react";
 import { Stack } from "expo-router";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { initDB } from "../db";
+import { startBackgroundResume } from "../services/pipeline";
 import { colors } from "../theme";
 
 initDB();
 
 export default function RootLayout() {
+  useEffect(() => startBackgroundResume(), []);
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
